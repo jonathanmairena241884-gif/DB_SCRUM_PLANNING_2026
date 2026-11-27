@@ -4,9 +4,11 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { toast } from 'sonner'
 import { loginSchema, type LoginFormData } from './schemas/loginSchema'
+import Home from './components/Home'
 
 function App() {
   const [showPassword, setShowPassword] = useState(false)
+  const [isLoggedIn, setIsLoggedIn] = useState(false)
 
   const {
     register,
@@ -19,31 +21,28 @@ function App() {
   function onSubmit(data: LoginFormData) {
     console.log('Datos ingresados:', data)
 
-    toast.info('Formulario validado', {
-      description:
-        'Tus datos son válidos. La autenticación aún no está conectada al servidor.',
+    toast.success('Inicio de sesión exitoso', {
+      description: 'Bienvenido a Scrum Planning.',
     })
+
+    setIsLoggedIn(true)
+  }
+
+  if (isLoggedIn) {
+    return <Home />
   }
 
   return (
     <main className="min-h-screen bg-[#F4F7FC] flex items-center justify-center p-5">
-
-      {/* Fondo decorativo */}
       <div className="fixed inset-0 overflow-hidden pointer-events-none">
         <div className="absolute -top-40 -right-40 h-96 w-96 rounded-full bg-blue-200/40 blur-3xl" />
         <div className="absolute -bottom-40 -left-40 h-96 w-96 rounded-full bg-indigo-200/30 blur-3xl" />
       </div>
 
-      {/* Contenedor principal */}
       <div className="relative w-full max-w-md">
-
-        {/* Logo y marca */}
         <div className="mb-8 text-center">
-
           <div className="flex justify-center mb-4">
             <div className="h-16 w-16 rounded-2xl bg-blue-600 shadow-lg shadow-blue-600/20 flex items-center justify-center">
-
-              {/* Logo Scrum Planning */}
               <svg
                 width="36"
                 height="36"
@@ -51,42 +50,11 @@ function App() {
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
               >
-                <rect
-                  x="4"
-                  y="5"
-                  width="12"
-                  height="12"
-                  rx="3"
-                  fill="white"
-                />
-                <rect
-                  x="20"
-                  y="5"
-                  width="12"
-                  height="12"
-                  rx="3"
-                  fill="white"
-                  fillOpacity="0.65"
-                />
-                <rect
-                  x="4"
-                  y="21"
-                  width="12"
-                  height="12"
-                  rx="3"
-                  fill="white"
-                  fillOpacity="0.65"
-                />
-                <rect
-                  x="20"
-                  y="21"
-                  width="12"
-                  height="12"
-                  rx="3"
-                  fill="white"
-                />
+                <rect x="4" y="5" width="12" height="12" rx="3" fill="white" />
+                <rect x="20" y="5" width="12" height="12" rx="3" fill="white" fillOpacity="0.65" />
+                <rect x="4" y="21" width="12" height="12" rx="3" fill="white" fillOpacity="0.65" />
+                <rect x="20" y="21" width="12" height="12" rx="3" fill="white" />
               </svg>
-
             </div>
           </div>
 
@@ -99,22 +67,17 @@ function App() {
           </p>
         </div>
 
-        {/* Tarjeta de inicio de sesión */}
         <div className="rounded-2xl border border-slate-200/80 bg-white p-8 shadow-xl shadow-slate-900/5 sm:p-10">
-
           <div className="mb-7">
             <h2 className="text-2xl font-semibold text-slate-800">
               Bienvenido
             </h2>
-
             <p className="mt-1 text-sm text-slate-500">
               Ingresá tus credenciales para continuar.
             </p>
           </div>
 
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
-
-            {/* Usuario */}
             <div>
               <label
                 htmlFor="username"
@@ -143,7 +106,6 @@ function App() {
               )}
             </div>
 
-            {/* Contraseña */}
             <div>
               <label
                 htmlFor="password"
@@ -166,7 +128,6 @@ function App() {
                   }`}
                 />
 
-                {/* Mostrar u ocultar contraseña */}
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
@@ -216,7 +177,6 @@ function App() {
               )}
             </div>
 
-            {/* Botón de inicio de sesión */}
             <button
               type="submit"
               disabled={isSubmitting}
@@ -224,10 +184,8 @@ function App() {
             >
               {isSubmitting ? 'Validando...' : 'Iniciar sesión'}
             </button>
-
           </form>
 
-          {/* Separador */}
           <div className="my-6 flex items-center gap-3">
             <div className="h-px flex-1 bg-slate-100" />
             <span className="text-xs text-slate-400">SCRUM PLANNING</span>
@@ -239,11 +197,9 @@ function App() {
           </p>
         </div>
 
-        {/* Footer */}
         <p className="mt-6 text-center text-xs text-slate-400">
           © 2026 Scrum Planning · Proyecto académico
         </p>
-
       </div>
     </main>
   )
